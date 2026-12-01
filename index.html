@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183c38">
+<title>Kathleens Weihnachtszauber</title>
+<style>
+:root{--night:#183c38;--deep:#102c2b;--cream:#fff8e9;--gold:#e8c879;--red:#a84e48;--pine:#285b4c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 0%,#386b5a 0,#1d4942 38%,#102c2b 100%);overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 120px,#fff,transparent),radial-gradient(1.5px 1.5px at 160px 70px,#fff,transparent),radial-gradient(2px 2px at 230px 190px,#fff,transparent);background-size:270px 230px;animation:snow 18s linear infinite}
+@keyframes snow{to{background-position:0 230px}}
+header{text-align:center;padding:38px 16px 18px;position:relative}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#f0d99c}
+h1{font-size:clamp(34px,7vw,58px);font-weight:normal;margin:10px 0 8px;color:#ffe9b7;text-shadow:0 3px 15px #081c1b}
+.subtitle{font-size:17px;color:#f5e9d1;margin:0 auto;max-width:560px;line-height:1.5}
+.greeting{max-width:680px;margin:20px auto 0;padding:16px 20px;border:1px solid #d9bf7c88;border-radius:16px;background:#102d2b88;line-height:1.5;font-size:17px}
+.greeting strong{color:#ffe2a1;font-weight:normal}
+main{max-width:900px;margin:0 auto;padding:18px 16px 54px}
+.village{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.door{position:relative;min-height:128px;border:1px solid #d8bd79;border-radius:12px 12px 8px 8px;background:linear-gradient(145deg,#a65b48,#743d39);box-shadow:inset 0 0 0 4px #ffffff12,0 8px 18px #071b1a66;color:#fff4d8;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:transform .18s,filter .18s;padding:12px}
+.door:before{content:"";position:absolute;inset:7px;border:1px solid #e8c87988;border-radius:8px 8px 5px 5px;pointer-events:none}
+.door:hover:not(:disabled){transform:translateY(-4px);filter:brightness(1.12)}
+.door .num{font:12px Arial,sans-serif;letter-spacing:.16em;color:#ffe4a3}
+.door .symbol{font-size:32px;line-height:1.1}
+.door .state{font:11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.door:disabled{cursor:not-allowed;background:linear-gradient(145deg,#52625a,#354b43);color:#c7c9b9;filter:saturate(.6)}
+.door:disabled .symbol{opacity:.65}
+.door.opened{background:linear-gradient(145deg,#b38a45,#81612e);color:#fff8e9}
+.note{text-align:center;color:#e7d8b8;font:13px Arial,sans-serif;margin:20px 0 0;line-height:1.5}
+footer{text-align:center;padding:0 16px 30px;color:#d9cba9;font-size:13px}
+dialog{border:1px solid #e8c879;border-radius:18px;padding:0;max-width:min(520px,calc(100% - 28px));width:100%;background:#fff8e9;color:#34443a;box-shadow:0 20px 70px #0009}
+dialog::backdrop{background:#071b1bd9;backdrop-filter:blur(4px)}
+.modal{padding:28px 25px 24px;text-align:center}
+.modal .day{font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9b7440}
+.modal .art{font-size:48px;margin:12px 0}
+.modal h2{font-weight:normal;color:#7a4538;font-size:27px;margin:6px 0 14px}
+.modal p{font-size:18px;line-height:1.65;margin:0 auto 18px;white-space:pre-line}
+.close{border:0;border-radius:22px;padding:11px 22px;background:#285b4c;color:#fff8e9;font-size:15px;cursor:pointer}
+@media(max-width:600px){.village{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.door{min-height:112px;padding:8px}.door .symbol{font-size:27px}header{padding-top:28px}}
+@media(max-width:370px){.village{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<header>
+  <div class="eyebrow">Ein kleiner Gruß im Advent</div>
+  <h1>Kathleens Weihnachtszauber</h1>
+  <p class="subtitle">24 Tage voller kleiner Überraschungen, schöner Gedanken und Weihnachtsfreude</p>
+  <div class="greeting"><strong>Guten Morgen, liebe Kathleen!</strong><br>Dein heutiges Weihnachtszaubertürchen wartet auf dich. ✨</div>
+</header>
+<main>
+  <section class="village" id="calendar" aria-label="Adventskalender mit 24 Türchen"></section>
+  <p class="note">Jeden Tag wartet eine neue Kleinigkeit auf dich. Die verschlossenen Türchen öffnen sich erst am jeweiligen Dezembertag. 🎄</p>
+</main>
+<footer>Mit einer Prise Weihnachtszauber für dich gemacht ♡</footer>
+<dialog id="surprise">
+  <div class="modal">
+    <div class="day" id="modalDay"></div>
+    <div class="art" id="modalArt"></div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+    <button class="close" id="closeBtn">Wie schön! ✨</button>
+  </div>
+</dialog>
+<script>
+const surprises = [
+ ["❄️","Ein kleiner Wintergruß","Möge dein erster Dezember voller kleiner Lichtblicke sein. Mach es dir heute gemütlich, gönn dir etwas Leckeres und starte mit einem Lächeln in die Adventszeit."],
+ ["🧩","Das kleine Adventsrätsel","Ich falle vom Himmel, bin federleicht und schmelze in deiner Hand. Was bin ich?\n\nDie Lösung: eine Schneeflocke!"],
+ ["😂","Ein Weihnachtswitz","Was macht ein Keks unter einem Baum?\n\nEr kringelt sich vor Lachen!"],
+ ["🕯️","Ein Licht für dich","Manchmal braucht es gar nichts Großes: ein warmes Getränk, ein ruhiger Moment und das Gefühl, dass jemand an dich denkt. Genau das schicke ich dir heute."],
+ ["📖","Die kleine Sternlaterne","Am Rand eines verschneiten Dorfes hing eine winzige Laterne. Jeden Abend leuchtete sie für alle, die spät nach Hause kamen. Niemand wusste, wer sie anzündete – bis ein kleiner Wichtel verriet: „Ein Licht wird nicht kleiner, wenn man es teilt.“"],
+ ["🎄","Weihnachts-ABC","Kleiner Denkspaß: Finde drei Weihnachtswörter, die mit dem Buchstaben S beginnen. Schaffst du mehr als drei?"],
+ ["☕","Gemütlichkeits-Auftrag","Heute ist Zeit für eine kleine Pause. Mach dir dein Lieblingsgetränk, kuschel dich kurz ein und lass für ein paar Minuten alles andere warten."],
+ ["🐧","Ein Pinguin-Witz","Warum frieren Pinguine nicht an den Füßen?\n\nWeil sie immer kalte Füße haben – und das gewohnt sind!"],
+ ["💌","Eine liebe Nachricht","Nur eine kleine Erinnerung für heute: Du bist ein Mensch, der anderen den Alltag ein bisschen heller machen kann. Vergiss nicht, dir selbst dieselbe Freundlichkeit zu schenken."],
+ ["🔍","Wer bin ich?","Ich habe Nadeln und doch nähe ich nicht. Im Dezember stehe ich oft geschmückt im Zimmer. Wer bin ich?\n\nLösung: der Weihnachtsbaum."],
+ ["🌟","Wünsch dir was","Schließe kurz die Augen und denk an einen Wunsch für die restliche Adventszeit. Du musst ihn niemandem verraten. Manchmal reicht es, ihn einmal ganz bewusst auszusprechen."],
+ ["🎁","Eine winzige Überraschung","Stell dir vor, du findest vor deiner Tür ein Päckchen. Darin liegt genau das, was du heute am dringendsten brauchst. Was wäre es? Ein freier Nachmittag, eine Umarmung oder eine große Portion Schokolade?"],
+ ["🦌","Rentier-Rätsel","Ich ziehe den Schlitten durch die Nacht und habe ein berühmtes leuchtendes Körperteil. Wer bin ich?\n\nRudolph, das Rentier!"],
+ ["🍪","Keks-Knobelei","Du hast fünf Plätzchen und verschenkst zwei davon. Wie viele bleiben dir?\n\nDrei – sofern du nicht vorher heimlich eins genascht hast!"],
+ ["🌲","Ein stiller Wintermoment","Draußen wird es früh dunkel, drinnen darf es dafür umso gemütlicher sein. Vielleicht findest du heute einen Moment, in dem du einfach nur die Lichter genießt."],
+ ["😄","Wichtel-Logik","Warum können Wichtel so gut rechnen?\n\nWeil sie ständig mit kleinen Zahlen arbeiten!"],
+ ["📚","Die Geschichte geht weiter","Der kleine Wichtel aus dem verschneiten Dorf entdeckte eines Morgens eine goldene Spur im Schnee. Sie führte zu einem Tannenbaum, unter dem ein Brief lag: „Das schönste Geschenk ist gemeinsame Zeit.“"],
+ ["💖","Ein Herzensgruß","Ich hoffe, dieser Dezember hält viele schöne Augenblicke für dich bereit. Und wenn ein Tag einmal nicht so glänzt: Auch dann bist du nicht allein."],
+ ["🧠","Drei Dinge gesucht","Was gehört für dich unbedingt zu Weihnachten? Denk an drei Dinge – vielleicht einen Duft, ein Geräusch und einen Geschmack. Die schönsten Antworten sind oft ganz persönlich."],
+ ["🧣","Wärme zum Mitnehmen","Heute bekommst du eine unsichtbare Extraportion Wärme: Stell dir eine kuschelige Decke, einen gemütlichen Abend und einen Moment ganz ohne Stress vor. Genau das wünsche ich dir."],
+ ["🎶","Summ dich in Weihnachtsstimmung","Kleines Spiel: Summe ein Weihnachtslied, ohne den Text zu sagen. Wie schnell erkennt jemand in deiner Nähe, welches Lied es ist?"],
+ ["✨","Ein Stern für dich","Ein Stern kann die Nacht nicht verschwinden lassen, aber er kann einen schönen Punkt hineinsetzen. Ich wünsche dir heute genau so einen kleinen Lichtpunkt."],
+ ["🎅","Fast ist es so weit","Der Weihnachtsmann prüft seine Liste, die Rentiere scharren schon mit den Hufen und irgendwo wird bestimmt noch ein Geschenk verpackt. Hoffentlich bleibt auch für dich Zeit zum Durchatmen."],
+ ["❤️","Frohe Weihnachten, liebe Kathleen!","Heute ist Heiligabend! Ich wünsche dir von Herzen einen wunderschönen Tag mit Wärme, Freude und Menschen, die dir guttun. Möge dein Weihnachtsfest friedlich, gemütlich und voller kleiner Glücksmomente sein. Danke, dass es dich gibt!"]
+];
+const calendar = document.getElementById('calendar');
+const modal = document.getElementById('surprise');
+const todayBerlin = Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',day:'numeric'}).format(new Date()));
+const monthBerlin = Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',month:'numeric'}).format(new Date()));
+const isDecember = monthBerlin === 12;
+const opened = new Set(JSON.parse(localStorage.getItem('kathleen-opened') || '[]'));
+surprises.forEach((item,index)=>{
+ const day=index+1, unlocked=isDecember && todayBerlin>=day;
+ const btn=document.createElement('button');
+ btn.className='door'+(opened.has(day)?' opened':'');
+ btn.disabled=!unlocked;
+ btn.innerHTML=`<span class="num">TÜRCHEN ${String(day).padStart(2,'0')}</span><span class="symbol">${unlocked?(opened.has(day)?'✨':'🎁'):'🔒'}</span><span class="state">${unlocked?(opened.has(day)?'Noch einmal ansehen':'Öffnen'):'Noch verschlossen'}</span>`;
+ btn.setAttribute('aria-label',`Türchen ${day}${unlocked?' öffnen':' noch verschlossen'}`);
+ btn.addEventListener('click',()=>{
+   document.getElementById('modalDay').textContent=`Dein ${day}. Dezember`;
+   document.getElementById('modalArt').textContent=item[0];
+   document.getElementById('modalTitle').textContent=item[1];
+   document.getElementById('modalText').textContent=item[2];
+   opened.add(day); localStorage.setItem('kathleen-opened',JSON.stringify([...opened]));
+   btn.classList.add('opened');btn.querySelector('.symbol').textContent='✨';btn.querySelector('.state').textContent='Noch einmal ansehen';
+   modal.showModal();
+ });
+ calendar.appendChild(btn);
+});
+document.getElementById('closeBtn').addEventListener('click',()=>modal.close());
+</script>
+</body>
+</html>
